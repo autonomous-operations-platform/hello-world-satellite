@@ -1,10 +1,12 @@
-# Copy this file to `go.work` to use a local checkout of aos-framework.
-# `go.work` is gitignored — do not commit it.
-#
-# Adjust the replace path to point to your local aos-framework clone.
+// Copy this file to `go.work` and set the replace path below to YOUR local
+// clone of the framework (github.com/autonomous-operations-platform/autonomous-operations-satellite).
+// `go.work` is gitignored — do not commit it.
 
 go 1.27.1
 
 use .
 
-replace github.com/autonomous-operations-platform/autonomous-operations-satellite => ../autonomous-operations-satellite
+// Replace the placeholder with the path to your local framework checkout.
+// Absolute, e.g.  /Users/you/dev/autonomous-operations-satellite
+// or relative to this directory, e.g.  ../../../../autonomous-operations-satellite
+replace github.com/autonomous-operations-platform/autonomous-operations-satellite => /absolute/path/to/autonomous-operations-satellite
