@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/registry"
+	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/secrets"
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/store"
 )
 
@@ -17,7 +18,11 @@ type TemperatureCollector struct{}
 
 func (c *TemperatureCollector) Name() string { return "temperature-collector" }
 
-func (c *TemperatureCollector) Setup(ctx context.Context, logger *slog.Logger, s store.CollectorStore) {
+func (c *TemperatureCollector) Setup(ctx context.Context, logger *slog.Logger, s store.CollectorStore, sg secrets.Getter) {
+
+	sec, _ := sg.Get(ctx, "s1")
+	fmt.Println(sec)
+
 	go func() {
 		t := time.NewTicker(5 * time.Second)
 		defer t.Stop()
@@ -43,6 +48,10 @@ func (c *TemperatureCollector) collect(ctx context.Context, logger *slog.Logger,
 			"unit":   "celsius",
 		},
 	}})
+}
+
+func (c *TemperatureCollector) RequiredSecretIds() []string {
+	return []string{"s1"}
 }
 
 // Mock sensor state — stand-ins for a real hardware/API call.

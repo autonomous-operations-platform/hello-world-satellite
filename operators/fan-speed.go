@@ -7,6 +7,7 @@ import (
 	"math/rand"
 
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/registry"
+	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/secrets"
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/store"
 )
 
@@ -22,7 +23,7 @@ func (o *FanSpeedController) Filter() store.InsightFilter {
 	return store.InsightFilter{Patterns: []string{"temperature-high", "temperature-low"}}
 }
 
-func (o *FanSpeedController) Execute(ctx context.Context, logger *slog.Logger, insight store.Insight, s store.OperatorStore) error {
+func (o *FanSpeedController) Execute(ctx context.Context, logger *slog.Logger, insight store.Insight, s store.OperatorStore, sg secrets.Getter) error {
 	var targetSpeed int
 	switch insight.Pattern {
 	case "temperature-high":
@@ -54,4 +55,8 @@ func (o *FanSpeedController) Execute(ctx context.Context, logger *slog.Logger, i
 		State:       store.ActionLogStateSuccess,
 	})
 	return nil
+}
+
+func (c *FanSpeedController) RequiredSecretIds() []string {
+	return []string{}
 }

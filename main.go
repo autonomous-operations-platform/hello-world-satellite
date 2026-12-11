@@ -8,6 +8,7 @@ import (
 	"syscall"
 
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/satellite"
+	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/secrets/vault"
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/store/memstore"
 
 	_ "github.com/autonomous-operations-platform/hello-world-satellite/collectors"
@@ -19,9 +20,16 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	err := satellite.Run(ctx, satellite.Config{
-		Store:  memstore.New(),
-		Logger: slog.Default(),
+	vaultSource, err := vault.NewFromEnv("secret")
+	if err != nil {
+		slog.Error("vault setup failed", "err", err)
+		os.Exit(1)
+	}
+
+	err = satellite.Run(ctx, satellite.Config{
+		Store:   memstore.New(),
+		Logger:  slog.Default(),
+		Secrets: vaultSource,
 	})
 	if err != nil {
 		slog.Error("satellite run failed", "err", err)

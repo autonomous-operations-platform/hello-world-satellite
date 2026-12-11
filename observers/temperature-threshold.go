@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/registry"
+	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/secrets"
 	"github.com/autonomous-operations-platform/autonomous-operations-satellite/pkg/framework/store"
 )
 
@@ -29,7 +30,7 @@ func (o *TemperatureThreshold) Filter() store.TelemetryFilter {
 	}
 }
 
-func (o *TemperatureThreshold) Detect(ctx context.Context, logger *slog.Logger, trigger store.TelemetryRecord, s store.ObserverStore) error {
+func (o *TemperatureThreshold) Detect(ctx context.Context, logger *slog.Logger, trigger store.TelemetryRecord, s store.ObserverStore, sg secrets.Getter) error {
 	celsius, err := strconv.ParseFloat(trigger.Attributes["value"], 64)
 	if err != nil {
 		return fmt.Errorf("invalid temperature value: %w", err)
@@ -60,4 +61,8 @@ func (o *TemperatureThreshold) Detect(ctx context.Context, logger *slog.Logger, 
 		logger.InfoContext(ctx, "temperature within accepted range", "celsius", celsius, "low_threshold", lowThreshold, "high_threshold", highThreshold)
 	}
 	return err
+}
+
+func (c *TemperatureThreshold) RequiredSecretIds() []string {
+	return []string{}
 }
