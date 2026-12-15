@@ -42,8 +42,8 @@ func (o *TemperatureThreshold) Detect(ctx context.Context, logger *slog.Logger, 
 			Pattern:         "temperature-high",
 			Severity:        store.SeverityWarning,
 			Summary:         fmt.Sprintf("CPU temperature %.1f°C exceeds high threshold of %.0f°C.", celsius, highThreshold),
-			WindowStart:     trigger.ReceivedAt,
-			WindowEnd:       trigger.ReceivedAt,
+			WindowStart:     trigger.SourceTime,
+			WindowEnd:       trigger.SourceTime,
 			SourceRecordIDs: []store.RecordID{trigger.ID},
 		})
 	case celsius < lowThreshold:
@@ -52,8 +52,8 @@ func (o *TemperatureThreshold) Detect(ctx context.Context, logger *slog.Logger, 
 			Pattern:         "temperature-low",
 			Severity:        store.SeverityInfo,
 			Summary:         fmt.Sprintf("CPU temperature %.1f°C dropped below low threshold of %.0f°C.", celsius, lowThreshold),
-			WindowStart:     trigger.ReceivedAt,
-			WindowEnd:       trigger.ReceivedAt,
+			WindowStart:     trigger.SourceTime,
+			WindowEnd:       trigger.SourceTime,
 			SourceRecordIDs: []store.RecordID{trigger.ID},
 		})
 	default:
