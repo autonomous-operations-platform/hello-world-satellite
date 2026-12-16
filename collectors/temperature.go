@@ -36,7 +36,8 @@ func (c *TemperatureCollector) collect(ctx context.Context, logger *slog.Logger,
 	celsius := readTemperature()
 	logger.InfoContext(ctx, "temperature reading", "celsius", fmt.Sprintf("%.1f", celsius))
 	s.AddTelemetry(ctx, []store.NewTelemetryRecord{{
-		Signal: store.SignalMetrics,
+		Signal:     store.SignalMetrics,
+		SourceTime: time.Now(),
 		Attributes: map[string]string{
 			"source": "cpu-temp",
 			"value":  fmt.Sprintf("%.1f", celsius),
